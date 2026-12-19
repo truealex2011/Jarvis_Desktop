@@ -91,7 +91,10 @@ def _create_document_tools(
         *create_extra_tools(computer, memory, get_time, get_brain),
         Tool("create_spreadsheet", "Создать и открыть таблицу Excel. Первая строка — заголовки. "
              "Можно использовать простые формулы вроде =SUM(B2:B5)",
-             {"title": text_field(), "rows": {"type": "array", "items": {"type": "array", "items": {}}},
+             {"title": text_field(),
+              "rows": {"type": "array", "items": {"type": "array", "items": {"type": "string"}},
+                       "description": "строки таблицы: каждый вложенный список — одна строка, "
+                                      "например [[\"Предмет\", \"Балл\"], [\"Физика\", \"5\"]]"},
               "chart": text_field("диаграмма: в первом столбце названия, в остальных числа",
                              enum=list(CHARTS))},
              create_spreadsheet, optional=("chart",), changes=True, only_creates=True),

@@ -86,7 +86,7 @@ PROVIDERS = {
         # у текущей закончились бесплатные токены.
         Provider("gigachat", "GigaChat", "https://api.giga.chat/v1/chat/completions",
                  "GigaChat-3-Ultra",
-                 alternatives=("GigaChat-2-Max", "GigaChat-2-Pro", "GigaChat-2")),
+                 alternatives=("GigaChat-3-Pro", "GigaChat-2-Max", "GigaChat-2-Pro", "GigaChat-2")),
         # Размышления у DeepSeek включены по умолчанию и замедляют короткие ответы.
         Provider("deepseek", "DeepSeek", "https://api.deepseek.com/chat/completions",
                  "deepseek-flash", {"thinking": {"type": "disabled"}}),

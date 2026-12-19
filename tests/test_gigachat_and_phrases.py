@@ -202,6 +202,40 @@ def test_gigachat_errors_are_explained_without_key(giga, answer, part):
     assert KEY not in str(error.value) and "token-" not in str(error.value)
 
 
+def test_gigachat_error_message_is_logged_without_secrets(giga, caplog):
+    giga.answers = [(422, {"message": f"Type error for {KEY} and token-1"})]
+    with caplog.at_level("WARNING", logger="app.brain.gigachat"):
+        with pytest.raises(BrainError, match="422"):
+            make_brain().chat([], [])
+    assert "422" in caplog.text and "Type error" in caplog.text
+    assert KEY not in caplog.text and "token-1" not in caplog.text
+
+
+def test_all_tool_schemas_are_valid_for_gigachat():
+    from app.brain.toolbox import create_tools
+
+    allowed_types = {"string", "integer", "number", "boolean", "array", "object"}
+
+    def check(path, schema):
+        assert isinstance(schema, dict), path
+        assert isinstance(schema.get("type"), str) and schema["type"] in allowed_types, path
+        if schema["type"] == "array":
+            assert "items" in schema, path
+            check(f"{path}.items", schema["items"])
+        elif schema["type"] == "object":
+            properties = schema.get("properties")
+            assert isinstance(properties, dict), path
+            for name in schema.get("required", []):
+                assert name in properties, f"{path}.{name}"
+            for name, child in properties.items():
+                check(f"{path}.{name}", child)
+
+    tools = create_tools(FakeComputer(), None, lambda: NOW, lambda: None)
+    assert tools
+    for tool in tools:
+        check(tool.name, tool.schema()["function"]["parameters"])
+
+
 class FakeConnection:
     failures, attempts = [], 0
 

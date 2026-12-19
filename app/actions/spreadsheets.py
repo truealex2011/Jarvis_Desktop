@@ -22,6 +22,21 @@ SAFE_FORMULA = re.compile(
 )
 
 
+# Обычные числа строкой переводим в числа, иначе диаграммы и формулы их не увидят.
+PLAIN_NUMBER = re.compile(r"-?(?:0|[1-9]\d{0,14})(?:[.,]\d{1,10})?")
+MAX_NUMBER_DIGITS = 15
+
+
+def _parse_number(value: str) -> str | int | float:
+    """Переводит строку с обычным числом в int или float."""
+    if not PLAIN_NUMBER.fullmatch(value):
+        return value
+    digits = value.lstrip("-").replace(".", "").replace(",", "")
+    if len(digits) > MAX_NUMBER_DIGITS:
+        return value
+    return float(value.replace(",", ".")) if ("." in value or "," in value) else int(value)
+
+
 def _add_chart(sheet, rows: list[list], chart_type: str) -> None:
     """Строит диаграмму справа от таблицы."""
     columns = max(len(row) for row in rows)
@@ -54,6 +69,8 @@ def build_spreadsheet(rows: list[list], path: Path, chart: str = "") -> None:
         for column, value in enumerate(row, start=1):
             if not isinstance(value, (str, int, float)):
                 value = "" if value is None else str(value)
+            if isinstance(value, str):
+                value = _parse_number(value)
             cell = sheet.cell(row_number, column)
             cell.value = value
             if isinstance(value, str) and not SAFE_FORMULA.fullmatch(value):

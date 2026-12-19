@@ -8,6 +8,7 @@ import base64
 import binascii
 import http.client
 import json
+import logging
 import queue
 import random
 import re
@@ -21,6 +22,8 @@ from urllib.parse import urlencode
 from app.secure_connection import create_gigachat_context
 
 Server = tuple[str, int]
+logger = logging.getLogger(__name__)
+MAX_LOGGED_ERROR_LENGTH = 200
 
 TOKEN_SERVER: Server = ("ngw.devices.sberbank.ru", 9443)
 CHAT_SERVER: Server = ("api.giga.chat", 443)
@@ -283,6 +286,16 @@ def convert_answer(data: Any) -> dict[str, Any]:
     return result
 
 
+def _log_error(target: str, status: int, data: Any, *secrets: str) -> None:
+    """Записывает причину ошибки API в журнал, убирая ключи и токены."""
+    message = data.get("message") if isinstance(data, dict) else ""
+    text = str(message)[:MAX_LOGGED_ERROR_LENGTH] if message else ""
+    for secret in secrets:
+        if secret:
+            text = text.replace(secret, "[hidden]")
+    logger.warning("GigaChat %s ответил %s: %s", target, status, text or "без описания")
+
+
 class GigaChatClient:
     """Получает временный пропуск и отправляет запросы по одному."""
 
@@ -311,9 +324,11 @@ class GigaChatClient:
                 has_next_model = self._model_index + 1 < len(self._models)
                 if status in STATUSES_FOR_NEXT_MODEL and has_next_model:
                     # Следующую модель запоминаем, чтобы не пробовать прежнюю каждый раз.
+                    logger.debug("GigaChat %s вернул %s, пробую следующую", body["model"], status)
                     self._model_index += 1
                     continue
                 if status != STATUS_OK:
+                    _log_error(body["model"], status, data, self._api_key, self._token)
                     raise GigaChatError("сервер ответил ошибкой", status)
                 return convert_answer(data)
 
@@ -362,6 +377,7 @@ class GigaChatClient:
             if status not in STATUSES_FOR_NEXT_MODEL:
                 break
         if status != STATUS_OK:
+            _log_error(model, status, data, self._api_key, self._token)
             raise GigaChatError("сервер ответил ошибкой", status)
         return data
 

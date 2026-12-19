@@ -121,6 +121,27 @@ def test_spreadsheet_keeps_numbers_and_simple_formulas(tmp_path):
     assert sheet["B3"].data_type == "f"
 
 
+def test_spreadsheet_converts_plain_numeric_strings_and_keeps_text_ids(tmp_path):
+    path = tmp_path / "оценки.xlsx"
+    rows = [
+        ["Поле", "Значение"],
+        ["Целое", "50"], ["Ноль", "0"], ["Минус", "-12"],
+        ["Точка", "4.5"], ["Запятая", "4,5"],
+        ["Код", "007"], ["Телефон", "+79991234567"],
+        ["Карта", "4276123456789012"], ["Длинное", "123456789012345.1"],
+    ]
+    build_spreadsheet(rows, path, "bar")
+    sheet = load_workbook(path).active
+    assert [(sheet[f"B{i}"].value, sheet[f"B{i}"].data_type) for i in range(2, 7)] == [
+        (50, "n"), (0, "n"), (-12, "n"), (4.5, "n"), (4.5, "n"),
+    ]
+    assert [(sheet[f"B{i}"].value, sheet[f"B{i}"].data_type) for i in range(7, 11)] == [
+        ("007", "s"), ("+79991234567", "s"),
+        ("4276123456789012", "s"), ("123456789012345.1", "s"),
+    ]
+    assert len(sheet._charts) == 1
+
+
 @pytest.mark.parametrize("value", [
     '=HYPERLINK("http://bad")', "=WEBSERVICE(A1)", "=cmd|'/c calc'!A1", "@SUM(1)", "+cmd",
 ])
