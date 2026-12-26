@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=windows11&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/3D-Three.js-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=threedotjs&logoColor=white" alt="Three.js">
   <img src="https://img.shields.io/badge/tests-1750%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="1750+ automated tests">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="GPL-3.0 license"></a>
 </p>
 
 <p align="center">
@@ -113,5 +114,5 @@ node tests\check_games.js
 
 <p align="center">
   If you find this project cool or useful, consider giving it a ⭐ on GitHub!
-  <br><sub>Built by <a href="https://github.com/truealex2011">truealex2011</a> • Fan-made robot homage, not affiliated with Marvel.</sub>
+  <br><sub>Built by <a href="https://github.com/truealex2011">truealex2011</a> • <a href="LICENSE">GPL-3.0 License</a> • Fan-made robot homage, not affiliated with Marvel.</sub>
 </p>

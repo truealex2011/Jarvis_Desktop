@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/3D-Three.js-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=threedotjs&logoColor=white" alt="Three.js">
   <img src="https://img.shields.io/badge/%D0%98%D0%98-%D0%9B%D1%8E%D0%B1%D0%BE%D0%B9%20API-ff8a3c?style=for-the-badge&labelColor=1a1a1f" alt="Любой ИИ по API-ключу">
   <img src="https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA-1750%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Больше 1750 автоматических проверок">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Лицензия GPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -591,5 +592,5 @@ node tests\check_games.js
 Робот «Джарвис» — фанатская работа по мотивам брони Железного человека. Персонаж и его образ
 принадлежат Marvel; проект с Marvel не связан. Модель робота сделана в проекте, чужие 3D-файлы
 не использованы. Фотографии в примерах — с Wikimedia Commons, авторы указаны в самих файлах.
-Лицензии библиотек и голосов — в <a href="docs/guide.md">руководстве</a>.
+Лицензия проекта — <a href="LICENSE">GPL-3.0</a>. Лицензии библиотек и голосов — в <a href="docs/guide.md">руководстве</a>.
 </sub></p>
