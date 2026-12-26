@@ -3,11 +3,16 @@
 </p>
 
 <p align="center">
+  <b>Русский</b> &nbsp;•&nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/stargazers"><img src="https://img.shields.io/github/stars/truealex2011/Jarvis_Desktop?style=for-the-badge&color=ff8a3c&labelColor=1a1a1f" alt="Звёзды на GitHub"></a>
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest"><img src="https://img.shields.io/github/v/release/truealex2011/Jarvis_Desktop?style=for-the-badge&color=ff8a3c&labelColor=1a1a1f" alt="Последняя версия"></a>
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases"><img src="https://img.shields.io/github/downloads/truealex2011/Jarvis_Desktop/total?style=for-the-badge&color=2ea44f&labelColor=1a1a1f" alt="Скачивания"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=windows11&logoColor=white" alt="Windows 10 и 11">
-  <img src="https://img.shields.io/badge/Python-3.12-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=python&logoColor=white" alt="Python 3.12">
   <img src="https://img.shields.io/badge/3D-Three.js-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=threedotjs&logoColor=white" alt="Three.js">
-  <img src="https://img.shields.io/badge/%D0%98%D0%98-GigaChat-ff8a3c?style=for-the-badge&labelColor=1a1a1f" alt="GigaChat">
-  <img src="https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA-1700%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Больше 1700 автоматических проверок">
+  <img src="https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA-1750%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Больше 1750 автоматических проверок">
 </p>
 
 <p align="center">
@@ -30,11 +35,11 @@
 <br>
 
 > [!IMPORTANT]
-> **Для жюри конкурса «Нам с IT по пути», трек «Десктоп».** Автор — Бакланов Алексей, 15 лет.
+> **Скачать и посмотреть в деле.** Автор — <a href="https://github.com/truealex2011">truealex2011</a>.
 >
 > | Что | Где |
 > |---|---|
-> | 🎬 Видеовизитка (1:59) | [`contest/Бакланов_Алексей_15_Десктоп_Видео.mp4`](contest/Бакланов_Алексей_15_Десктоп_Видео.mp4) |
+> | 🎬 Видеообзор (1:59) | [`contest/Бакланов_Алексей_15_Десктоп_Видео.mp4`](contest/Бакланов_Алексей_15_Десктоп_Видео.mp4) |
 > | 📊 Презентация | [`contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx`](contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx) |
 > | 💻 Готовая программа (.exe) | [скачать установщик `Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (427 МБ) или [архив `Baklanov_Aleksey_15_Desktop.zip`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Baklanov_Aleksey_15_Desktop.zip) |
 >
@@ -560,7 +565,7 @@ node tests\check_games.js
 <p align="center">
   <img src="user_interface/images/icon.png" alt="" width="72"><br>
   <b>Джарвис</b><br>
-  Разработал <a href="https://github.com/truealex2011">truealex2011</a> для конкурса «Нам с IT по пути», направление «Десктоп».
+  Разработал <a href="https://github.com/truealex2011">truealex2011</a>.
 </p>
 
 <p align="center"><sub>

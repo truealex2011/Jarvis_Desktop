@@ -1,0 +1,34 @@
+name: Сообщить об ошибке / Bug report
+description: Проблема с установкой, запуском, голосом или ИИ в Джарвисе
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия Джарвиса
+      placeholder: например, 1.0.2 (можно посмотреть в свойствах jarvis.exe)
+    validations:
+      required: true
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Способ установки
+      options:
+        - Установщик Jarvis_Setup.exe
+        - Портативный ZIP-архив
+        - Из исходного кода (Python)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Что произошло?
+      description: Коротко опишите, что вы сделали и какая ошибка появилась.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Содержимое errors.log (если есть)
+      description: Откройте Win+R → %localappdata%\jarvis\errors.log. Уберите личные данные, если они там есть.
+      render: text

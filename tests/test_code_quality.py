@@ -27,7 +27,7 @@ MAX_LINE_LENGTH = 105
 SNAKE_CASE = re.compile(r"_{0,2}[a-z][a-z0-9_]*_{0,2}")
 FOLDER_NAME = re.compile(r"[^A-ZА-ЯЁ\s]+")
 # Здесь лежат чужие библиотеки и служебные файлы, а не код проекта.
-SKIPPED_FOLDERS = {".venv", ".git", "__pycache__", "build", "dist", "voice_models"}
+SKIPPED_FOLDERS = {".venv", ".git", ".github", "__pycache__", "build", "dist", "voice_models"}
 
 
 def read_tree(path: Path) -> ast.Module:
