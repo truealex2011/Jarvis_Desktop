@@ -36,10 +36,10 @@
 > |---|---|
 > | 🎬 Видеовизитка (1:59) | [`contest/Бакланов_Алексей_15_Десктоп_Видео.mp4`](contest/Бакланов_Алексей_15_Десктоп_Видео.mp4) |
 > | 📊 Презентация | [`contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx`](contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx) |
-> | 💻 Готовая программа (.exe) | [скачать архив `Baklanov_Aleksey_15_Desktop.zip`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Baklanov_Aleksey_15_Desktop.zip) (584 МБ) |
+> | 💻 Готовая программа (.exe) | [скачать установщик `Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (427 МБ) или [архив `Baklanov_Aleksey_15_Desktop.zip`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Baklanov_Aleksey_15_Desktop.zip) |
 >
-> Распакуйте архив и запустите `jarvis.exe`: ИИ и голос работают сразу, ключи вводить не нужно.
-> В архиве лежит инструкция с простыми командами для проверки.
+> Запустите `Jarvis_Setup.exe`, выберите любую папку и готово: Python не нужен, можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть).
+> Если скачиваете ZIP-архив, перед распаковкой откройте его «Свойства» и поставьте галочку «Разблокировать», иначе Windows может заблокировать `Python.Runtime.dll`.
 
 <br>
 
@@ -510,9 +510,9 @@ flowchart LR
 
 ## 🚀 Как запустить
 
-**Готовая программа.** Скачайте `Baklanov_Aleksey_15_Desktop.zip` из [Releases](https://github.com/truealex2011/Jarvis_Desktop/releases/latest), распакуйте архив, откройте папку `jarvis` и запустите `jarvis.exe`.
-После первого запуска на рабочем столе и в меню «Пуск» появится ярлык **«Джарвис»**.
-Python и ключ ИИ не нужны — всё уже внутри.
+**Установщик (рекомендуется).** Скачайте `Jarvis_Setup.exe` (427 МБ) из [Releases](https://github.com/truealex2011/Jarvis_Desktop/releases/latest), запустите и выберите любую папку — программа сама создаст ярлыки на рабочем столе и в меню «Пуск». Python не нужен, в настройках можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть).
+
+**Портативный архив.** Можно также скачать `Baklanov_Aleksey_15_Desktop.zip`: перед распаковкой откройте его «Свойства» → «Разблокировать» → ОК (чтобы Windows не заблокировала `Python.Runtime.dll`), затем распакуйте архив и запустите `jarvis\jarvis.exe`.
 
 **Из исходного кода.** Нужен Python 3.12:
 

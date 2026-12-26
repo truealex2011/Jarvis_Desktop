@@ -254,6 +254,60 @@ class Application:
         self._memory.close()
 
 
+def _error_chain_text(error: BaseException) -> str:
+    """Собирает текст ошибки и её причин без повторов."""
+    parts: list[str] = []
+    seen: set[int] = set()
+    current: BaseException | None = error
+    while current is not None and id(current) not in seen:
+        seen.add(id(current))
+        parts.append(str(current))
+        current = current.__cause__ or current.__context__
+    return "\n".join(parts)
+
+
+def _is_blocked_by_windows(path: Path) -> bool:
+    """Проверяет, пометила ли Windows файл как скачанный из интернета."""
+    try:
+        with open(f"{path}:Zone.Identifier", "rb"):
+            return True
+    except OSError:
+        return False
+
+
+def explain_startup_error(error: BaseException, app_dir: Path, log_path: Path) -> str:
+    """Объясняет частые ошибки запуска понятным языком."""
+    text = _error_chain_text(error)
+    details = f"\n\nПодробности в файле:\n{log_path}"
+    if "Python.Runtime.Loader.Initialize" in text or "Python.Runtime.dll" in text:
+        dll = app_dir / "pythonnet" / "runtime" / "Python.Runtime.dll"
+        if not dll.is_file():
+            return (
+                "Не найден файл Python.Runtime.dll — возможно, его удалил антивирус.\n"
+                "Переустановите Джарвиса через Jarvis_Setup.exe или проверьте карантин."
+                + details
+            )
+        if _is_blocked_by_windows(dll):
+            return (
+                "Windows заблокировала файлы, распакованные из скачанного архива.\n"
+                "Установите Джарвиса через Jarvis_Setup.exe — он ставит файлы без блокировки.\n"
+                "Либо откройте «Свойства» ZIP-архива, поставьте галочку «Разблокировать» "
+                "и распакуйте архив заново." + details
+            )
+        return (
+            "Не удалось загрузить компонент .NET (Python.Runtime.dll).\n"
+            "Проверьте, что установлен .NET Framework 4.8, и попробуйте установить Джарвиса "
+            "через Jarvis_Setup.exe в обычную папку (не в OneDrive)." + details
+        )
+    if "WebView2" in text or "CoreWebView2" in text:
+        return (
+            "Не найден компонент Microsoft Edge WebView2 для окна Джарвиса.\n"
+            "Установите WebView2 Runtime с сайта Microsoft и запустите программу снова."
+            + details
+        )
+    return f"Джарвис не запустился. Подробности в файле:\n{log_path}"
+
+
 def main() -> None:
     """Запускает одну копию Джарвиса. Если она уже есть, показывает её окно."""
     data_folder = paths.data_folder()
@@ -275,12 +329,10 @@ def main() -> None:
         ).start()
     try:
         Application(data_folder).run()
-    except Exception:
+    except Exception as error:
         logger.exception("Джарвис не запустился")
-        win32api.MessageBox(
-            0, f"Джарвис не запустился. Подробности в файле:\n{data_folder / 'errors.log'}",
-            WINDOW_TITLE, win32con.MB_ICONERROR,
-        )
+        message = explain_startup_error(error, paths.app_folder(), data_folder / "errors.log")
+        win32api.MessageBox(0, message, WINDOW_TITLE, win32con.MB_ICONERROR)
         sys.exit(1)
     finally:
         win32api.CloseHandle(instance_lock)
