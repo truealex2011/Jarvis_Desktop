@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=windows11&logoColor=white" alt="Windows 10 и 11">
   <img src="https://img.shields.io/badge/3D-Three.js-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=threedotjs&logoColor=white" alt="Three.js">
   <img src="https://img.shields.io/badge/%D0%98%D0%98-%D0%9B%D1%8E%D0%B1%D0%BE%D0%B9%20API-ff8a3c?style=for-the-badge&labelColor=1a1a1f" alt="Любой ИИ по API-ключу">
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/truealex2011/Jarvis_Desktop/tests.yml?branch=main&style=for-the-badge&label=CI&labelColor=1a1a1f" alt="Автопроверки на GitHub Actions"></a>
   <img src="https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA-1750%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Больше 1750 автоматических проверок">
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Лицензия GPL-3.0"></a>
 </p>
