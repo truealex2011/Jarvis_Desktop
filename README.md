@@ -12,6 +12,7 @@
   <a href="https://github.com/truealex2011/Jarvis_Desktop/releases"><img src="https://img.shields.io/github/downloads/truealex2011/Jarvis_Desktop/total?style=for-the-badge&color=2ea44f&labelColor=1a1a1f" alt="Скачивания"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=windows11&logoColor=white" alt="Windows 10 и 11">
   <img src="https://img.shields.io/badge/3D-Three.js-ff8a3c?style=for-the-badge&labelColor=1a1a1f&logo=threedotjs&logoColor=white" alt="Three.js">
+  <img src="https://img.shields.io/badge/%D0%98%D0%98-%D0%9B%D1%8E%D0%B1%D0%BE%D0%B9%20API-ff8a3c?style=for-the-badge&labelColor=1a1a1f" alt="Любой ИИ по API-ключу">
   <img src="https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BE%D0%BA-1750%2B-2ea44f?style=for-the-badge&labelColor=1a1a1f" alt="Больше 1750 автоматических проверок">
 </p>
 
@@ -22,13 +23,20 @@
 </p>
 
 <p align="center">
+  <a href="https://truealex2011.github.io/Jarvis_Desktop/demo/"><b>▶ Попробовать в браузере</b></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Скачать Jarvis_Setup.exe (427 МБ)</b></a>
+</p>
+
+<p align="center">
   <a href="#-первый-запуск">Первый запуск</a> &nbsp;•&nbsp;
   <a href="#-семь-агентов">Агенты</a> &nbsp;•&nbsp;
   <a href="#-что-умеет-джарвис">Все функции</a> &nbsp;•&nbsp;
   <a href="#-игры">Игры</a> &nbsp;•&nbsp;
   <a href="#-окно-и-оформление">Оформление</a> &nbsp;•&nbsp;
   <a href="#-как-запустить">Запуск</a> &nbsp;•&nbsp;
-  <a href="docs/guide.md">Руководство</a>
+  <a href="docs/guide.md">Руководство</a> &nbsp;•&nbsp;
+  <a href="CHANGELOG.md">Изменения</a>
 </p>
 
 
@@ -68,8 +76,8 @@
 </p>
 
 После заставки Джарвис предлагает выбрать стиль. Каждая тема меняет фон, цвет сферы и даже форму
-углов у панелей. Потом можно сразу выбрать голос или открыть главный экран. Ключ ИИ вводить не нужно:
-GigaChat уже встроен.
+углов у панелей. Потом можно сразу выбрать голос, подключить любой ИИ по API-ключу (встроенный
+GigaChat тоже есть) или открыть главный экран.
 
 <br>
 
@@ -517,6 +525,10 @@ flowchart LR
 
 **Установщик (рекомендуется).** Скачайте `Jarvis_Setup.exe` (427 МБ) из [Releases](https://github.com/truealex2011/Jarvis_Desktop/releases/latest), запустите и выберите любую папку — программа сама создаст ярлыки на рабочем столе и в меню «Пуск». Python не нужен, в настройках можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть).
 
+<p align="center">
+  <img src="docs/readme/installer.png" alt="Установщик Jarvis_Setup.exe: живая сфера, робот следит за курсором, выбор папки" width="760">
+</p>
+
 **Портативный архив.** Можно также скачать `Baklanov_Aleksey_15_Desktop.zip`: перед распаковкой откройте его «Свойства» → «Разблокировать» → ОК (чтобы Windows не заблокировала `Python.Runtime.dll`), затем распакуйте архив и запустите `jarvis\jarvis.exe`.
 
 **Из исходного кода.** Нужен Python 3.12:
@@ -565,7 +577,14 @@ node tests\check_games.js
 <p align="center">
   <img src="user_interface/images/icon.png" alt="" width="72"><br>
   <b>Джарвис</b><br>
-  Разработал <a href="https://github.com/truealex2011">truealex2011</a>.
+  Разработал <a href="https://github.com/truealex2011">truealex2011</a>.<br>
+  <sub>
+    <a href="https://truealex2011.github.io/Jarvis_Desktop/demo/">Демо в браузере</a> •
+    <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest">Скачать</a> •
+    <a href="https://github.com/truealex2011/Jarvis_Desktop/discussions">Обсуждения</a> •
+    <a href="CHANGELOG.md">История изменений</a>
+  </sub><br>
+  <sub>Если проект понравился — поддержите его ⭐ на GitHub!</sub>
 </p>
 
 <p align="center"><sub>

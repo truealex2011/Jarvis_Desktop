@@ -22,13 +22,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>Download Installer (Jarvis_Setup.exe · 427 MB)</b></a>
+  <a href="https://truealex2011.github.io/Jarvis_Desktop/demo/"><b>▶ Try Live in Browser</b></a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Download Installer (427 MB)</b></a>
   &nbsp;•&nbsp;
   <a href="#features">Features</a>
   &nbsp;•&nbsp;
   <a href="#architecture">Architecture</a>
   &nbsp;•&nbsp;
-  <a href="#quick-start">Quick Start</a>
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 > [!NOTE]
@@ -85,6 +87,10 @@ flowchart LR
 
 ### Windows Installer (recommended)
 Download [`Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (427 MB), choose any folder, and launch. No Python required.
+
+<p align="center">
+  <img src="docs/readme/installer.png" alt="Custom WPF installer with live orb and cursor-tracking robot" width="760">
+</p>
 
 ### From Source (Python 3.12)
 ```powershell
