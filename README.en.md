@@ -26,7 +26,7 @@
 <p align="center">
   <a href="https://truealex2011.github.io/Jarvis_Desktop/demo/"><b>▶ Try Live in Browser</b></a>
   &nbsp;•&nbsp;
-  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Download Installer (427 MB)</b></a>
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Download Installer (432 MB)</b></a>
   &nbsp;•&nbsp;
   <a href="#features">Features</a>
   &nbsp;•&nbsp;
@@ -58,6 +58,7 @@ Every voice persona has its own 3D robot generated purely by code (`tools/build_
 - **Voice & wake word** — offline wake-word detection via **Vosk** (microphone off by default), optional Fish Audio streaming TTS & cloud STT refinement, local **Piper TTS** fallback (`dmitri`, `ruslan`, `irina`), and optional XTTS-v2 voice cloning.
 - **Local memory (SQLite)** — remembers facts, interests, custom voice macros, habits, notes, repeating reminders, tasks, expenses, and chat history. Everything is viewable, editable, and erasable (`DELETE` + `VACUUM`).
 - **8 offline games** — 3D chess (Web Worker AI with 4 difficulty levels & opening commentary), Russian checkers, tic-tac-toe, connect four, memory pairs, minesweeper, word guess, and a Pomodoro timer.
+- **Low-spec PC mode** — toggle on first launch or in **Settings → Look** to replace real-time 3D with a lightweight H.264 intro video (`intro_lite.mp4`), crisp transparent sphere image (`orb_lite.webp`), and static robot portrait — keeping voice, AI, commands, and games fully intact.
 - **3 themes & custom frameless window** — Graphite, Crimson Gold, and Plum with glassmorphic backdrops, `Ctrl+K` command palette, and real-time CPU/RAM chart.
 - **Security by design** — permission modes (`allow`, `most`, `important`, `ask`), prompt-injection isolation (`returns_untrusted` taint tracking), screen-only confirmation for AI-generated Python scripts (`script_runner.exe` subprocess with stripped env), Windows DPAPI key encryption, recycle-bin deletes, and automatic document backups.
 
@@ -88,7 +89,7 @@ flowchart LR
 ## Quick Start
 
 ### Windows Installer (recommended)
-Download [`Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (427 MB), choose any folder, and launch. No Python required.
+Download [`Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (432 MB), choose any folder, and launch. No Python required. On older laptops, enable **Low-spec PC mode** on the welcome screen or in Settings.
 
 <p align="center">
   <img src="docs/readme/installer.png" alt="Custom WPF installer with live orb and cursor-tracking robot" width="760">

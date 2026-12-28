@@ -27,7 +27,7 @@
 <p align="center">
   <a href="https://truealex2011.github.io/Jarvis_Desktop/demo/"><b>▶ Попробовать в браузере</b></a>
   &nbsp;•&nbsp;
-  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Скачать Jarvis_Setup.exe (427 МБ)</b></a>
+  <a href="https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe"><b>⬇ Скачать Jarvis_Setup.exe (432 МБ)</b></a>
 </p>
 
 <p align="center">
@@ -51,9 +51,9 @@
 > |---|---|
 > | 🎬 Видеообзор (1:59) | [`contest/Бакланов_Алексей_15_Десктоп_Видео.mp4`](contest/Бакланов_Алексей_15_Десктоп_Видео.mp4) |
 > | 📊 Презентация | [`contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx`](contest/Бакланов_Алексей_15_Десктоп_Презентация.pptx) |
-> | 💻 Готовая программа (.exe) | [скачать установщик `Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (427 МБ) или [архив `Baklanov_Aleksey_15_Desktop.zip`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Baklanov_Aleksey_15_Desktop.zip) |
+> | 💻 Готовая программа (.exe) | [скачать установщик `Jarvis_Setup.exe`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Jarvis_Setup.exe) (432 МБ) или [архив `Baklanov_Aleksey_15_Desktop.zip`](https://github.com/truealex2011/Jarvis_Desktop/releases/latest/download/Baklanov_Aleksey_15_Desktop.zip) |
 >
-> Запустите `Jarvis_Setup.exe`, выберите любую папку и готово: Python не нужен, можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть).
+> Запустите `Jarvis_Setup.exe`, выберите любую папку и готово: Python не нужен, можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть). Для слабых ПК и ноутбуков есть **«Режим для слабого ПК»** (лёгкая видеозаставка, настоящая картинка сферы и портрет робота вместо 3D — голос, ИИ и команды работают как обычно).
 > Если скачиваете ZIP-архив, перед распаковкой откройте его «Свойства» и поставьте галочку «Разблокировать», иначе Windows может заблокировать `Python.Runtime.dll`.
 
 <br>
@@ -525,7 +525,7 @@ flowchart LR
 
 ## 🚀 Как запустить
 
-**Установщик (рекомендуется).** Скачайте `Jarvis_Setup.exe` (427 МБ) из [Releases](https://github.com/truealex2011/Jarvis_Desktop/releases/latest), запустите и выберите любую папку — программа сама создаст ярлыки на рабочем столе и в меню «Пуск». Python не нужен, в настройках можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть).
+**Установщик (рекомендуется).** Скачайте `Jarvis_Setup.exe` (432 МБ) из [Releases](https://github.com/truealex2011/Jarvis_Desktop/releases/latest), запустите и выберите любую папку — программа сама создаст ярлыки на рабочем столе и в меню «Пуск». Python не нужен, в настройках можно подключить любой ИИ по API-ключу (встроенный GigaChat тоже есть). На слабом ПК или ноутбуке можно включить **«Режим для слабого ПК»** (прямо при первом запуске или в **Настройки → Внешний вид**): вместо 3D будут лёгкое видео, картинка сферы и портрет робота, а голос и ИИ останутся.
 
 <p align="center">
   <img src="docs/readme/installer.png" alt="Установщик Jarvis_Setup.exe: живая сфера, робот следит за курсором, выбор папки" width="760">
