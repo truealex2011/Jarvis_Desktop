@@ -378,7 +378,11 @@
           <h2 id="title-theme">Выберите тему</h2>
           <p class="group-hint">Она меняет фон, цвет сферы и форму всех деталей.</p>
           <div class="theme-cards" data-themes role="radiogroup" aria-labelledby="title-theme"></div>
-          <h3>Заставка при запуске</h3>
+          <h3>Заставка и производительность</h3>
+          <label class="switch-row">
+            <span><strong>Режим для слабого ПК</strong><small>Без 3D-заставки, сферы и живого робота — меньше нагрузка на процессор и память. Голос, ИИ и команды работают как обычно.</small></span>
+            <input type="checkbox" role="switch" data-setting="low_spec_mode">
+          </label>
           <label class="switch-row">
             <span><strong>Показывать заставку</strong><small>Броня собирается, и вы оказываетесь внутри.
               Пропустить её можно щелчком.</small></span>
@@ -735,6 +739,10 @@
         <p>Он меняет цвета, свет сферы и форму деталей. Передумать можно в настройках.</p>
       </div>
       <div class="theme-doors" data-themes role="radiogroup" aria-labelledby="welcome-title"></div>
+      <label class="switch-row" style="margin-top:14px">
+        <span><strong>Режим для слабого ПК</strong><small>Без 3D-моделей и анимаций, голос и ИИ остаются. Можно сменить в настройках.</small></span>
+        <input type="checkbox" role="switch" data-setting="low_spec_mode">
+      </label>
       <div class="dialog-actions">
         <button class="solid-button" type="button" data-next>Дальше</button>
       </div>
@@ -754,6 +762,7 @@
   </dialog>
   <div id="notice" class="notice" role="alert" hidden></div>
 
+  <script src="js/startup_guard.js"></script>
   <script src="../demo/demo_api.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>

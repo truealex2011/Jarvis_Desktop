@@ -24,6 +24,8 @@ THEMES = ("graphite", "crimson", "plum")
 DEFAULT_SETTINGS: dict[str, Any] = {
     "theme": "graphite",
     "intro_enabled": True,
+    # Режим для слабого ПК: отключает 3D-заставку, сферу и живого робота. Голос работает.
+    "low_spec_mode": False,
     # Звуки заставки и интерфейса. Голос Джарвиса включается отдельно.
     "sounds_enabled": True,
     # Знакомство показывается только при первом запуске.

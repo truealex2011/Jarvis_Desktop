@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import mimetypes
 import os
 import sys
 import threading
@@ -49,6 +50,27 @@ BACKGROUND_COLOR = "#08131D"
 REMINDER_CHECK_SECONDS = 1
 CLOSE_WAIT_SECONDS = 3
 SPEECH_MODEL = Path("voice_models/vosk_ru")
+WEB_MIME_TYPES = {
+    ".js": "text/javascript",
+    ".mjs": "text/javascript",
+    ".css": "text/css",
+    ".html": "text/html",
+    ".json": "application/json",
+    ".svg": "image/svg+xml",
+    ".webp": "image/webp",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".wasm": "application/wasm",
+    ".woff2": "font/woff2",
+}
+
+
+def fix_web_mime_types() -> None:
+    """Задаёт правильные типы файлов окна поверх возможного мусора в реестре Windows."""
+    # Сначала читаем системную таблицу, чтобы реестр потом не перезаписал наши типы.
+    mimetypes.init()
+    for extension, mime_type in WEB_MIME_TYPES.items():
+        mimetypes.add_type(mime_type, extension)
 
 
 def set_up_logging(folder: Path) -> None:
@@ -242,6 +264,7 @@ class Application:
         # после первого щелчка. Открываем мы только свои страницы.
         os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = (
             "--autoplay-policy=no-user-gesture-required")
+        fix_web_mime_types()
         webview.start()
 
         self._listener.stop()

@@ -160,7 +160,7 @@ export class Orb {
       createParticles(this.particleCount), createGlow(PARTICLE_VERTEX, PARTICLE_FRAGMENT));
     this.particles.frustumCulled = false;
     const core = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(CORE_RADIUS, 24), createGlow(CORE_VERTEX, CORE_FRAGMENT));
+      new THREE.IcosahedronGeometry(CORE_RADIUS, 12), createGlow(CORE_VERTEX, CORE_FRAGMENT));
     const halo = new THREE.Mesh(
       new THREE.PlaneGeometry(6.4, 6.4), createGlow(HALO_VERTEX, HALO_FRAGMENT));
     halo.position.z = -0.6;
@@ -200,6 +200,28 @@ export class Orb {
       this.body.add(ring);
       return { ring, options };
     });
+  }
+
+  setLowSpec(isLowSpec) {
+    if (isLowSpec) {
+      if (this.lowSpec) return this.canvas;
+      this.lowSpec = true;
+      this.studio?.dispose();
+      this.studio = null;
+      document.body.classList.add("no-webgl");
+      return this.canvas;
+    }
+    if (!this.lowSpec) return this.canvas;
+    this.lowSpec = false;
+    // После forceContextLoss старый холст больше не рисует, поэтому создаём новый.
+    const fresh = document.createElement("canvas");
+    fresh.id = "orb";
+    fresh.setAttribute("aria-hidden", "true");
+    this.canvas.replaceWith(fresh);
+    this.canvas = fresh;
+    fresh.addEventListener("webglcontextrestored", () => this.studio?.setTheme(this.theme));
+    this.setUp();
+    return fresh;
   }
 
   setTheme(theme) {

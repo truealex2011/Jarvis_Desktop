@@ -653,6 +653,12 @@ class WindowApi:
         if self.frame:
             self.frame.close()
 
+    def log_ui_error(self, message: Any) -> None:
+        """Записывает ошибку JavaScript из окна в errors.log."""
+        text = str(message or "").replace("\r", " ").replace("\n", " ").strip()[:1500]
+        if text:
+            logger.error("Ошибка в окне: %s", text)
+
     def open_author_page(self) -> None:
         """Открывает страницу автора на GitHub в браузере."""
         webbrowser.open(AUTHOR_URL)

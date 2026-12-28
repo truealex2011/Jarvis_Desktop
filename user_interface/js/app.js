@@ -27,6 +27,8 @@ const NOTICE_MILLISECONDS = 6000;
 const MAX_PICTURES = 4;
 const MAX_PICTURE_BYTES = 15 * 1024 * 1024;
 const MAX_FRAME_SECONDS = 0.05;
+const ACTIVE_FRAME_MS = 1000 / 60;
+const IDLE_FRAME_MS = 1000 / 12;
 const START_SUGGESTIONS = [
   "Сделай презентацию про космос с картинками", "Что ты умеешь?", "Проверь систему",
 ];
@@ -883,6 +885,7 @@ function showLiveAgent() {
 
 // Всё, что появится сразу после заставки, готовим до неё. Тогда окно откроется плавно.
 async function prepareHome() {
+  if (settings.low_spec_mode) return;
   await loadLiveAgent();
   orbPlace.update();
   orb.warmUp();
@@ -963,6 +966,10 @@ function createThemeCards() {
 }
 
 async function replayIntro() {
+  if (settings.low_spec_mode) {
+    showNotice("Сначала выключите «Режим для слабого ПК», чтобы посмотреть 3D-заставку.");
+    return;
+  }
   await callPython("stop_speaking");
   await intro.play(getTheme(settings.theme), { hasSound: settings.sounds_enabled });
   orb.assemble();
@@ -1014,6 +1021,10 @@ function applySettings(newSettings) {
     element.hidden = settings.voice !== "recordings";
   }
   showTheme(settings.theme);
+  const isLowSpec = Boolean(settings.low_spec_mode);
+  document.body.classList.toggle("low-spec", isLowSpec);
+  orbPlace.canvas = orb.setLowSpec(isLowSpec);
+  liveAgent.setLowSpec(isLowSpec, settings.voice);
   showChosenAgents();
   showLiveAgent();
   const fishInput = getElement("fish-voice");
@@ -1167,16 +1178,20 @@ function getSoundLevel(now) {
 }
 
 let previousFrameTime = performance.now();
+let lastDrawTime = 0;
 // Пока идёт заставка, сферу не видно, и видеокарта занята только шлемом.
 let isIntroPlaying = true;
 
 function drawFrame(now) {
+  requestAnimationFrame(drawFrame);
+  // Под заставкой, в свёрнутом окне и в режиме для слабого ПК 3D не рисуем.
+  if (document.hidden || settings.low_spec_mode || isIntroPlaying || getElement("agents").open) return;
+  const minFrameMs = document.hasFocus() ? ACTIVE_FRAME_MS : IDLE_FRAME_MS;
+  if (now - lastDrawTime < minFrameMs) return;
+  lastDrawTime = now;
   // После паузы кадр может длиться минуты. Ограничиваем его, чтобы сфера не дёргалась.
   const deltaSeconds = Math.min((now - previousFrameTime) / 1000, MAX_FRAME_SECONDS);
   previousFrameTime = now;
-  requestAnimationFrame(drawFrame);
-  // Под заставкой и залом агентов сферу не видно.
-  if (isIntroPlaying || getElement("agents").open) return;
   orbPlace.update();
   orb.setLevel(getSoundLevel(now));
   orb.update(deltaSeconds);
@@ -1373,7 +1388,7 @@ async function start() {
   if (activity.isReady) return;
   activity.isReady = true;
   await Promise.all([refreshState(), setUpGames()]);
-  if (settings.intro_enabled && !orb.prefersLessMotion.matches) {
+  if (settings.intro_enabled && !settings.low_spec_mode && !orb.prefersLessMotion.matches) {
     // Сфера собирается, когда шлем уже раскрылся.
     await intro.play(getTheme(settings.theme), {
       hasSound: settings.sounds_enabled, prepare: prepareHome,
@@ -1400,7 +1415,9 @@ async function start() {
 }
 
 setUpWindowFrame();
+window.__jarvisFrameReady = true;
 addEventListeners();
+window.__jarvisStarted = true;
 requestAnimationFrame(drawFrame);
 // Событие pywebviewready могло произойти раньше, чем загрузился этот файл.
 if (window.pywebview?.api?.get_state) start();

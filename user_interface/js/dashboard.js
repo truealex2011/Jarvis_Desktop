@@ -11,10 +11,15 @@ const DATE_FORMAT = new Intl.DateTimeFormat("ru", {
 });
 
 const history = { processor: [], memory: [] };
+let lastClockText = "";
 
 function showClock() {
+  if (document.hidden) return;
   const now = new Date();
-  document.getElementById("clock-time").textContent = TIME_FORMAT.format(now);
+  const timeText = TIME_FORMAT.format(now);
+  if (timeText === lastClockText) return;
+  lastClockText = timeText;
+  document.getElementById("clock-time").textContent = timeText;
   const date = DATE_FORMAT.format(now);
   document.getElementById("clock-date").textContent = date[0].toUpperCase() + date.slice(1);
 }

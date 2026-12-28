@@ -299,6 +299,9 @@ body:not([data-mode="ready"]) #status { color: var(--accent); }
   border-radius: 50%;
   background: radial-gradient(circle, var(--accent-soft), var(--accent) 35%, transparent 70%);
 }
+.low-spec #orb, .low-spec #memory-map { display: none; }
+.low-spec .glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.live-agent-portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
 
 /* ---------- Заставка ---------- */
 

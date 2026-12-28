@@ -14,7 +14,7 @@
   // ?nointro — без заставки, ?clean — без плашки демо (для записи роликов).
   const options = new URLSearchParams(location.search);
   const settings = {
-    theme: options.get("theme") ?? "graphite", intro_enabled: !options.has("nointro"), sounds_enabled: true, welcome_shown: true,
+    theme: options.get("theme") ?? "graphite", intro_enabled: !options.has("nointro"), low_spec_mode: false, sounds_enabled: true, welcome_shown: true,
     voice_enabled: true, microphone_enabled: false, brain_enabled: true, brain_provider: "gigachat",
     permissions: "most", yandex_folder: "", voice: "recordings", voice_speed: "normal",
     other_voice: "jarvis_radio", wake_word: "джарвис", fish_voice: "", fish_ready: true,

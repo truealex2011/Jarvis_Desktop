@@ -3,6 +3,7 @@
 
 import * as THREE from "three";
 import { getAgent } from "./agents.js";
+import { showPortrait } from "./portraits.js";
 import { Hangar } from "./scene/effects.js";
 import { createRobot } from "./scene/robots.js";
 import { Studio } from "./scene/studio.js";
@@ -51,6 +52,8 @@ export class LiveAgent {
     this.look = { x: 0, y: 0, z: 0 };
     this.level = 0;
     this.time = 0;
+    this.lowSpec = false;
+    this.prefersLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     document.addEventListener("pointermove", (event) => {
       const box = this.container.getBoundingClientRect();
       if (!box.width) return;
@@ -61,8 +64,37 @@ export class LiveAgent {
     });
   }
 
+  setLowSpec(isLowSpec, id) {
+    if (isLowSpec) {
+      this.lowSpec = true;
+      this.key = "";
+      this.dispose();
+      this.showStaticPortrait(id);
+      return;
+    }
+    if (!this.lowSpec) return;
+    this.lowSpec = false;
+    this.key = "";
+  }
+
+  showStaticPortrait(id) {
+    if (!id) return;
+    let image = this.container.querySelector(".live-agent-portrait");
+    if (!image) {
+      image = document.createElement("img");
+      image.className = "live-agent-portrait";
+      image.alt = "";
+      this.container.replaceChildren(image);
+    }
+    if (image.dataset.agentId !== id) showPortrait(image, id);
+  }
+
   // Меняет агента. Прошлый остаётся на месте, пока новый не загрузится.
   async show(id, theme) {
+    if (this.lowSpec) {
+      this.showStaticPortrait(id);
+      return;
+    }
     const key = `${id} ${theme.title}`;
     if (key === this.key) return;
     this.key = key;
@@ -131,9 +163,9 @@ export class LiveAgent {
   }
 
   update(deltaSeconds, level, mode) {
-    if (!this.robot || !this.container.offsetWidth) return;
+    if (this.lowSpec || !this.robot || !this.container.offsetWidth) return;
     // При просьбе уменьшить движение агент почти неподвижен.
-    const motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.12 : 1;
+    const motion = this.prefersLessMotion.matches ? 0.12 : 1;
     this.time += deltaSeconds;
     this.level += (level - this.level) * (1 - Math.exp(-deltaSeconds * 16));
     const target = this.findTarget(mode);

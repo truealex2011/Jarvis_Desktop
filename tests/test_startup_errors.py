@@ -49,3 +49,48 @@ def test_generic_error_keeps_default_message(tmp_path):
     log = tmp_path / "errors.log"
     message = main.explain_startup_error(ValueError("boom"), tmp_path, log)
     assert "Джарвис не запустился" in message and str(log) in message
+
+
+def test_fix_web_mime_types_overrides_broken_registry():
+    import mimetypes
+    import bottle
+    from pathlib import Path
+
+    mimetypes.init()
+    mimetypes._db.types_map[True][".js"] = "text/plain"
+    main.fix_web_mime_types()
+    js_folder = Path(__file__).resolve().parent.parent / "user_interface" / "js"
+    response = bottle.static_file("app.js", root=str(js_folder))
+    content_type = response.get_header("Content-Type")
+    assert content_type.startswith("text/javascript")
+    assert mimetypes.guess_type("scene.mjs")[0] == "text/javascript"
+    assert mimetypes.guess_type("photo.webp")[0] == "image/webp"
+
+
+def test_startup_guard_loads_before_app_module():
+    from pathlib import Path
+
+    page = (Path(__file__).resolve().parent.parent / "user_interface" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert page.index('src="js/startup_guard.js"') < page.index('type="module" src="js/app.js"')
+
+
+def test_log_ui_error_writes_safely(caplog):
+    from app.window_api import WindowApi
+
+    api = WindowApi(None, None, None, None, None, None, None, lambda *a, **kw: None)
+    with caplog.at_level("ERROR"):
+        api.log_ui_error("line1\n" + "x" * 2000)
+    assert "Ошибка в окне:" in caplog.text
+    assert "\n" not in caplog.records[-1].getMessage()
+    assert len(caplog.records[-1].getMessage()) <= 1520
+
+
+def test_low_spec_mode_setting_is_saved_and_validated(tmp_path):
+    from app.settings import SettingsStore
+
+    store = SettingsStore(tmp_path)
+    assert store.get("low_spec_mode") is False
+    store.update({"low_spec_mode": True})
+    assert SettingsStore(tmp_path).get("low_spec_mode") is True
