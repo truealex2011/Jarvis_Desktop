@@ -13,6 +13,11 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any
 
+# Без этого OpenBLAS/numpy резервирует сотни МБ под пул потоков на каждое ядро ЦП.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
 import webview
 import win32api
 import win32con

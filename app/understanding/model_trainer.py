@@ -1,5 +1,6 @@
 """Загрузка готовой модели и обучение на новых фразах пользователя."""
 
+import gc
 import hashlib
 import json
 import logging
@@ -48,4 +49,5 @@ class ModelTrainer:
             except OSError:
                 # Модель уже работает. Просто при следующем запуске обучим её снова.
                 logger.exception("Не получилось сохранить модель")
+            gc.collect()
             return model

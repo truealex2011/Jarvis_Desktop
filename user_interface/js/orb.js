@@ -104,8 +104,9 @@ function createTeeth({ radius, width, teeth }, material) {
 }
 
 export class Orb {
-  constructor(canvas, theme) {
+  constructor(canvas, theme, { lowSpec = false } = {}) {
     this.canvas = canvas;
+    this.lowSpec = Boolean(lowSpec);
     this.prefersLessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     this.theme = theme;
     this.color = new THREE.Color(theme.light).toArray();
@@ -120,7 +121,12 @@ export class Orb {
     // Центр и радиус сферы в пикселях. projector — насколько включён проектор.
     this.place = null;
     this.targetPlace = null;
-    this.setUp();
+    if (this.lowSpec) {
+      this.studio = null;
+      document.body.classList.add("no-webgl");
+    } else {
+      this.setUp();
+    }
     // Где курсор: сфера смотрит на него.
     addEventListener("pointermove", (event) => { this.pointer = { x: event.clientX, y: event.clientY }; });
     document.addEventListener("pointerleave", () => { this.pointer = null; });

@@ -86,7 +86,14 @@ const elements = {
   notice: getElement("notice"),
 };
 
-const orb = new Orb(getElement("orb"), getTheme(DEFAULT_THEME));
+const LOW_SPEC_STORAGE_KEY = "jarvis-low-spec";
+let initialLowSpec = false;
+try {
+  initialLowSpec = localStorage.getItem(LOW_SPEC_STORAGE_KEY) === "1";
+} catch {
+  initialLowSpec = false;
+}
+const orb = new Orb(getElement("orb"), getTheme(DEFAULT_THEME), { lowSpec: initialLowSpec });
 const orbPlace = new OrbPlace(orb);
 const liveAgent = new LiveAgent(getElement("live-agent"));
 const intro = new Intro(getElement("intro"));
@@ -1022,6 +1029,11 @@ function applySettings(newSettings) {
   }
   showTheme(settings.theme);
   const isLowSpec = Boolean(settings.low_spec_mode);
+  try {
+    localStorage.setItem(LOW_SPEC_STORAGE_KEY, isLowSpec ? "1" : "0");
+  } catch {
+    // localStorage может быть недоступен в строгих режимах WebView2.
+  }
   document.body.classList.toggle("low-spec", isLowSpec);
   orbPlace.canvas = orb.setLowSpec(isLowSpec);
   liveAgent.setLowSpec(isLowSpec, settings.voice);
