@@ -966,11 +966,11 @@ function createThemeCards() {
 }
 
 async function replayIntro() {
+  await callPython("stop_speaking");
   if (settings.low_spec_mode) {
-    showNotice("Сначала выключите «Режим для слабого ПК», чтобы посмотреть 3D-заставку.");
+    await intro.playVideo();
     return;
   }
-  await callPython("stop_speaking");
   await intro.play(getTheme(settings.theme), { hasSound: settings.sounds_enabled });
   orb.assemble();
 }
@@ -1388,12 +1388,16 @@ async function start() {
   if (activity.isReady) return;
   activity.isReady = true;
   await Promise.all([refreshState(), setUpGames()]);
-  if (settings.intro_enabled && !settings.low_spec_mode && !orb.prefersLessMotion.matches) {
-    // Сфера собирается, когда шлем уже раскрылся.
-    await intro.play(getTheme(settings.theme), {
-      hasSound: settings.sounds_enabled, prepare: prepareHome,
-    });
-    orb.assemble();
+  if (settings.intro_enabled && !orb.prefersLessMotion.matches) {
+    if (settings.low_spec_mode) {
+      await intro.playVideo();
+    } else {
+      // Сфера собирается, когда шлем уже раскрылся.
+      await intro.play(getTheme(settings.theme), {
+        hasSound: settings.sounds_enabled, prepare: prepareHome,
+      });
+      orb.assemble();
+    }
   } else {
     intro.hide();
   }

@@ -113,6 +113,51 @@ export class Intro {
     scene?.dispose();
   }
 
+  // В режиме для слабого ПК вместо 3D показываем лёгкий видеофайл заставки.
+  async playVideo() {
+    this.overlay.hidden = false;
+    this.overlay.style.opacity = "1";
+    this.overlay.classList.remove("loading");
+    const video = document.createElement("video");
+    video.src = "images/intro_lite.mp4";
+    video.muted = true;
+    video.playsInline = true;
+    video.autoplay = true;
+    video.setAttribute("aria-hidden", "true");
+    const current = this.overlay.querySelector("canvas, video");
+    if (current) current.replaceWith(video);
+    else this.overlay.prepend(video);
+    this.canvas = video;
+
+    await new Promise((resolve) => {
+      let isFinished = false;
+      const finish = () => {
+        if (isFinished) return;
+        isFinished = true;
+        clearTimeout(limit);
+        video.pause();
+        resolve();
+      };
+      const skip = () => {
+        if (isFinished) return;
+        this.overlay.style.opacity = "0";
+        setTimeout(finish, SKIP_FADE_MILLISECONDS);
+      };
+      const limit = setTimeout(finish, LOAD_LIMIT_MILLISECONDS);
+      this.onSkip = skip;
+      video.addEventListener("ended", finish, { once: true });
+      video.addEventListener("error", finish, { once: true });
+      this.button.focus();
+      const started = video.play();
+      if (started && typeof started.catch === "function") started.catch(finish);
+      if (this.skipRequested) skip();
+    });
+
+    this.onSkip = () => {};
+    this.overlay.hidden = true;
+    this.skipRequested = false;
+  }
+
   // Сразу убирает чёрный экран, если заставка не нужна.
   hide() {
     this.overlay.hidden = true;
