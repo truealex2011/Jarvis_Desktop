@@ -1,5 +1,6 @@
 """Запуск Джарвиса: python main.py"""
 
+import ctypes
 import hashlib
 import json
 import logging
@@ -265,7 +266,8 @@ class Application:
         os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = (
             "--autoplay-policy=no-user-gesture-required")
         fix_web_mime_types()
-        webview.start()
+        icon_path = paths.app_folder() / "user_interface" / "images" / "icon.ico"
+        webview.start(icon=str(icon_path) if icon_path.is_file() else None)
 
         self._listener.stop()
         self._speaker.stop()
@@ -333,6 +335,10 @@ def explain_startup_error(error: BaseException, app_dir: Path, log_path: Path) -
 
 def main() -> None:
     """Запускает одну копию Джарвиса. Если она уже есть, показывает её окно."""
+    try:
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("truealex2011.Jarvis")
+    except (AttributeError, OSError):
+        pass
     data_folder = paths.data_folder()
     set_up_logging(data_folder)
 
